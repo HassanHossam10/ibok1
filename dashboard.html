@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iBOK | بنك الخرطوم | حسابي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            red: '#b91c1c',
+                            yellow: '#facc15',
+                            gray: '#f3f4f6',
+                            dark: '#374151'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeInUp 0.6s ease forwards; }
+        .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .animate-delay-4 { animation-delay: 0.4s; opacity: 0; }
+    </style>
+</head>
+<body class="bg-brand-gray font-sans min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-b from-brand-red to-red-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 md:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- Logo -->
+            <div class="flex items-center gap-4">
+                <div>
+                    <h1 class="font-bold text-xl flex items-center gap-2">
+                        iBOK <span class="font-normal text-white/60">|</span> بنك الخرطوم
+                    </h1>
+                    <p class="text-xs text-white/80">Internet Banking Services</p>
+                </div>
+            </div>
+            <!-- User Info -->
+            <div class="flex items-center gap-4">
+                <div class="text-left">
+                    <p class="text-sm text-white/80">مرحباً بك</p>
+                    <p class="font-bold text-base" id="welcomeName">عميل بنك الخرطوم</p>
+                </div>
+                <div class="bg-white/20 rounded-full w-10 h-10 flex items-center justify-center">
+                    <i class="fa-solid fa-user text-lg"></i>
+                </div>
+                <a href="/" class="bg-white/20 hover:bg-white/30 rounded-lg px-4 py-2 text-sm font-bold transition-colors">
+                    <i class="fa-solid fa-right-from-bracket ml-2"></i>تسجيل خروج
+                </a>
+            </div>
+        </div>
+        <div class="h-1.5 w-full bg-gradient-to-r from-slate-400 via-slate-100 to-slate-400"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 md:px-8 py-8">
+
+        <!-- Balance Card -->
+        <div class="bg-gradient-to-l from-brand-red to-red-900 rounded-2xl p-6 md:p-8 text-white shadow-xl mb-8 animate-fade-in">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <p class="text-white/70 text-sm mb-1">الرصيد المتاح</p>
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-wide" dir="ltr">
+                        <span class="text-brand-yellow">SDG</span> 0.00
+                    </h2>
+                    <p class="text-white/60 text-xs mt-2">آخر تحديث: الآن</p>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                    <p class="text-white/70 text-sm">رقم الحساب</p>
+                    <p class="font-bold text-lg tracking-widest bg-white/10 rounded-lg px-4 py-1" id="accountDisplay" dir="ltr">••••••••</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Grid -->
+        <h3 class="text-xl font-bold text-brand-dark mb-4 animate-fade-in animate-delay-1">الخدمات السريعة</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            
+            <div class="bg-white rounded-xl p-5 text-center card-hover cursor-pointer shadow-sm border border-gray-100 animate-fade-in animate-delay-1">
+                <div class="bg-red-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-money-bill-transfer text-brand-red text-2xl"></i>
+                </div>
+                <p class="font-bold text-sm text-brand-dark">تحويل أموال</p>
+                <p class="text-xs text-gray-400 mt-1">محلي ودولي</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 text-center card-hover cursor-pointer shadow-sm border border-gray-100 animate-fade-in animate-delay-2">
+                <div class="bg-red-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-file-invoice-dollar text-brand-red text-2xl"></i>
+                </div>
+                <p class="font-bold text-sm text-brand-dark">كشف حساب</p>
+                <p class="text-xs text-gray-400 mt-1">آخر العمليات</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 text-center card-hover cursor-pointer shadow-sm border border-gray-100 animate-fade-in animate-delay-3">
+                <div class="bg-red-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-mobile-screen-button text-brand-red text-2xl"></i>
+                </div>
+                <p class="font-bold text-sm text-brand-dark">شراء رصيد</p>
+                <p class="text-xs text-gray-400 mt-1">جميع الشبكات</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 text-center card-hover cursor-pointer shadow-sm border border-gray-100 animate-fade-in animate-delay-4">
+                <div class="bg-red-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-bolt text-brand-red text-2xl"></i>
+                </div>
+                <p class="font-bold text-sm text-brand-dark">دفع فواتير</p>
+                <p class="text-xs text-gray-400 mt-1">كهرباء، ماء، غاز</p>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <h3 class="text-xl font-bold text-brand-dark mb-4 animate-fade-in animate-delay-2">آخر العمليات</h3>
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden animate-fade-in animate-delay-3">
+            <div class="p-8 text-center text-gray-400">
+                <i class="fa-solid fa-inbox text-4xl mb-3 text-gray-300"></i>
+                <p class="font-bold">لا توجد عمليات حديثة</p>
+                <p class="text-sm mt-1">ستظهر هنا آخر عملياتك المصرفية</p>
+            </div>
+        </div>
+
+    </main>
+
+    
+
+    <script>
+        // Display account number from URL params if available
+        const params = new URLSearchParams(window.location.search);
+        const acc = params.get('acc');
+        if (acc) {
+            document.getElementById('accountDisplay').textContent = acc;
+        }
+    </script>
+    
+        <div style="margin-top: auto; width: 100%;">
+    <div style="height: 4px; background: linear-gradient(90deg, rgba(168,20,20,1) 0%, rgba(185,28,28,1) 100%);"></div>
+    <footer dir="ltr" class="w-full border-t-2 border-[#d6af17] bg-[#f8f9fa]">
+            <div class="flex h-[62px] sm:h-[72px] w-full items-center justify-between overflow-hidden">
+                <div class="h-full flex items-center">
+                    <img alt="Bank of Khartoum internet banking services banner" width="980" height="120" decoding="async" class="h-full w-auto object-contain max-h-[72px]" src="/image.png" />
+                </div>
+                <div class="px-6 sm:px-10 text-sm sm:text-base font-semibold text-slate-800 tracking-tight shrink-0">
+                    بنك الخرطوم 2024 ©
+                </div>
+            </div>
+        </footer>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full antialiased">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bankak Online | Bank of Khartoum</title>
+    <meta name="description" content="Bankak Online secure banking services for account balance inquiry, statements, fund transfers, beneficiary management, profile updates, foreign currency services, and secure digital banking access." />
+    <meta name="application-name" content="Bankak Online" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16" type="image/x-icon" />
+    <link rel="icon" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+        .hidden { display: none !important; }
+        html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        body {
+            background-color: #f7f6f0 !important;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif !important;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        body::before {
+            display: none !important;
+        }
+
+        .main-shell-card {
+            background-color: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #edf0f2;
+            width: 90%;
+            max-width: 1280px;
+            margin: 18px auto 18px;
+            padding: 26px 36px 20px;
+            box-sizing: border-box;
+        }
+
+        .services-grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            direction: rtl;
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .services-grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-card-item {
+            background-color: #ffffff;
+            border: 1px solid #e1e7ec;
+            border-radius: 20px;
+            padding: 16px 20px;
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 14px;
+            direction: rtl;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .service-card-item:hover {
+            border-color: #c92127;
+            box-shadow: 0 4px 14px rgba(201, 33, 39, 0.07);
+        }
+
+        .service-card-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            min-height: 44px;
+            background-color: #aa1818;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .service-card-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: #ffffff;
+            stroke-width: 2;
+        }
+
+        .service-card-text {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .service-card-title {
+            color: #c92127;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        .service-card-desc {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 400;
+            margin: 4px 0 0 0;
+            line-height: 1.3;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        .page-eyebrow {
+            color: #cca317;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        .page-main-title {
+            color: #c92127;
+            font-size: 28px;
+            font-weight: 900;
+            margin: 6px 0 0 0;
+            line-height: 1.25;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        .page-sub-title {
+            color: #64748b;
+            font-size: 14px;
+            margin: 6px 0 0 0;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        .page-trusted-badge {
+            display: inline-block;
+            background: #faecc1;
+            color: #7a5a00;
+            border: 1px solid #f2db9a;
+            border-radius: 14px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+        }
+
+        .app-header {
+            width: 100%;
+            height: 105px;
+            display: flex;
+            direction: ltr;
+            background-color: #d6af17;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .app-header-red {
+            width: 50%;
+            background-color: #c82228;
+            display: flex;
+            align-items: center;
+            padding-left: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header-gold {
+            width: 50%;
+            background-color: #d6af17;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 36px;
+        }
+
+        .app-header-logo {
+            height: 72px;
+            width: auto;
+            display: block;
+        }
+
+        .app-en-btn {
+            border: 1px solid #ffffff;
+            background: transparent;
+            color: #ffffff;
+            border-radius: 9999px;
+            padding: 4px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .app-en-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .app-footer {
+            width: 100%;
+            height: 100px;
+            border-top: 3.5px solid #d6af17;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            direction: ltr;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .app-footer-img {
+            height: 100px;
+            width: auto;
+            max-width: 65%;
+            display: block;
+            object-fit: contain;
+        }
+
+        .app-footer-copy {
+            padding-right: 36px;
+            color: #334155;
+            font-weight: 700;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .app-header {
+                height: 72px;
+            }
+            .app-header-logo {
+                height: 48px;
+            }
+            .app-header-red {
+                padding-left: 14px;
+            }
+            .app-header-gold {
+                padding-right: 14px;
+            }
+            .app-en-btn {
+                padding: 3px 12px;
+                font-size: 12px;
+            }
+            .main-shell-card {
+                width: 93%;
+                border-radius: 20px;
+                padding: 16px 14px 16px;
+                margin: 12px auto 14px;
+            }
+            .page-eyebrow {
+                font-size: 11.5px;
+            }
+            .page-main-title {
+                font-size: 19px;
+                margin-top: 4px;
+            }
+            .page-sub-title {
+                font-size: 12.5px;
+                margin-top: 4px;
+            }
+            .page-trusted-badge {
+                font-size: 11.5px;
+                padding: 5px 12px;
+                display: inline-block;
+            }
+            .services-grid-container {
+                grid-template-columns: 1fr !important;
+                gap: 10px;
+            }
+            .service-card-item {
+                padding: 12px 14px;
+                min-height: 64px;
+                border-radius: 16px;
+                gap: 12px;
+            }
+            .service-card-icon {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                min-height: 40px;
+                border-radius: 12px;
+            }
+            .service-card-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+            .service-card-title {
+                font-size: 14.5px;
+            }
+            .service-card-desc {
+                font-size: 12px;
+                margin-top: 2px;
+            }
+            .app-footer {
+                height: 64px;
+                border-top-width: 2.5px;
+            }
+            .app-footer-img {
+                height: 64px;
+                max-width: 58%;
+            }
+            .app-footer-copy {
+                font-size: 12.5px;
+                padding-right: 14px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-full">
+    <div class="flex flex-col">
+        <!-- Header -->
+        <header class="app-header">
+            <!-- Red Left Section (50%) with Bank of Khartoum Logo -->
+            <div class="app-header-red">
+                <div class="absolute inset-0 pointer-events-none">
+                    <div class="absolute inset-y-0 right-[-10%] w-[38%] skew-x-[-18deg] border-l-4 border-[#d6af17]/50 bg-[#b71c1d]/30"></div>
+                </div>
+                <div class="relative z-10 flex items-center">
+                    <a href="/" class="flex items-center">
+                        <img alt="Bank of Khartoum logo" class="app-header-logo" src="/logo.svg" />
+                    </a>
+                </div>
+            </div>
+            <!-- Yellow Right Section (50%) with EN Button -->
+            <div class="app-header-gold">
+                <button id="langToggleBtn" type="button" class="app-en-btn" aria-label="Switch to English">EN</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="w-full px-2 py-0">
+            <section class="main-shell-card">
+                <div class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" dir="rtl">
+                    <div>
+                        <p id="eyebrowText" class="page-eyebrow">وصول آمن</p>
+                        <h1 id="mainTitle" class="page-main-title">الخدمات المصرفية للأفراد - iBOK</h1>
+                        <p id="subTitle" class="page-sub-title">مصممة خصيصًا لتلبية احتياجاتك</p>
+                    </div>
+                    <div>
+                        <div id="trustedBadge" class="page-trusted-badge">خدمة مصرفية إلكترونية موثوقة</div>
+                    </div>
+                </div>
+
+                <!-- Services Grid (3 Columns) -->
+                <div id="servicesGrid" class="services-grid-container" dir="rtl"></div>
+            </section>
+
+            <!-- Confirmation Dialog Modal -->
+            <div id="confirmDialogBackdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 px-4 py-8 backdrop-blur-sm">
+                <section id="confirmDialogSection" role="dialog" aria-modal="true" aria-labelledby="service-dialog-title" aria-describedby="service-dialog-description" dir="rtl" class="w-full max-w-xl overflow-hidden rounded-[28px] bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)] font-arabic">
+                    <div class="relative bg-[linear-gradient(180deg,_#ef2029_0%,_#c92127_100%)] px-12 py-6 text-center text-white">
+                        <h2 id="service-dialog-title" class="text-2xl font-black sm:text-3xl">رسالة من بنك الخرطوم</h2>
+                        <button id="closeDialogBtn" type="button" aria-label="إغلاق الرسالة" class="absolute end-4 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-white transition hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true">
+                                <path d="M18 6 6 18"></path>
+                                <path d="m6 6 12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="px-6 py-8 text-center sm:px-10 sm:py-10">
+                        <p id="service-dialog-description" class="text-lg leading-8 text-slate-700 sm:text-xl">رحلتنا معك مستمرة، والجاي دائماً أحلى. حدّث بياناتك وكمل معانا المشوار.</p>
+                        <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-center">
+                            <button id="cancelDialogBtn" type="button" class="min-h-12 rounded-2xl border border-slate-300 px-7 py-3 font-bold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">إلغاء</button>
+                            <button id="proceedDialogBtn" type="button" autofocus class="min-h-12 rounded-2xl bg-[linear-gradient(180deg,_#ef2029_0%,_#c92127_100%)] px-9 py-3 font-bold text-white shadow-md transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#c92127] focus:ring-offset-2">متابعة</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="flex items-center h-full">
+                <img alt="iBOK Internet Banking Services" class="app-footer-img" src="/image.png" />
+            </div>
+            <div class="app-footer-copy">
+                بنك الخرطوم 2024 ©
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const ICONS = {
+            userPen: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round-pen" aria-hidden="true"><path d="M2 21a8 8 0 0 1 10.821-7.487"></path><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path><circle cx="10" cy="8" r="5"></circle></svg>`,
+            gauge: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>`,
+            globe: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>`,
+            creditCard: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-credit-card" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>`,
+            userSquare: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-user-round" aria-hidden="true"><path d="M18 21a6 6 0 0 0-12 0"></path><circle cx="12" cy="11" r="4"></circle><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg>`,
+            fileText: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>`,
+            lock: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`
+        };
+
+        const SERVICES = {
+            ar: [
+                { name: "رفع سقف التحويلات اليومية", desc: "زيادة الحد اليومي للتحويلات.", icon: ICONS.gauge },
+                { name: "تحديث بياناتك", desc: "مراجعة وتحديث بياناتك الشخصية.", icon: ICONS.userPen, requiresConfirmation: true },
+                { name: "خدمات العملات الأجنبية", desc: "تفعيل وإدارة العملات الأجنبية.", icon: ICONS.globe },
+                { name: "بطاقة فيزا افتراضية", desc: "تفعيل بطاقة فيزا للاستخدام الإلكتروني.", icon: ICONS.creditCard },
+                { name: "حساب جاري و حساب مميز", desc: "فتح أو ترقية الحساب.", icon: ICONS.userSquare },
+                { name: "كشف الحساب", desc: "تنزيل أو عرض كشف الحساب.", icon: ICONS.fileText },
+                { name: "إدارة أسئلة الأمان", desc: "تحديث أسئلة التحقق الأمنية.", icon: ICONS.lock }
+            ],
+            en: [
+                { name: "Increase Daily Transfer Limit", desc: "Raise the daily transfer ceiling on your account.", icon: ICONS.gauge },
+                { name: "Update Your Information", desc: "Review and update your personal information.", icon: ICONS.userPen, requiresConfirmation: true },
+                { name: "Foreign Currency Services", desc: "Activate and manage foreign currency accounts.", icon: ICONS.globe },
+                { name: "Virtual Visa Card", desc: "Activate a Visa card for online use.", icon: ICONS.creditCard },
+                { name: "Current Account & Premium Account", desc: "Open or upgrade your account.", icon: ICONS.userSquare },
+                { name: "Account Statements", desc: "Download or view your account statement.", icon: ICONS.fileText },
+                { name: "Manage Security Questions", desc: "Update your security verification questions.", icon: ICONS.lock }
+            ]
+        };
+
+        const DIALOG_COPY = {
+            ar: {
+                eyebrow: "وصول آمن",
+                mainTitle: "الخدمات المصرفية للأفراد - iBOK",
+                subTitle: "مصممة خصيصًا لتلبية احتياجاتك",
+                trustedBadge: "خدمة مصرفية إلكترونية موثوقة",
+                title: "رسالة من بنك الخرطوم",
+                message: "رحلتنا معك مستمرة، والجاي دائماً أحلى. حدّث بياناتك وكمل معانا المشوار.",
+                cancel: "إلغاء",
+                proceed: "متابعة",
+                close: "إغلاق الرسالة"
+            },
+            en: {
+                eyebrow: "Secure access",
+                mainTitle: "Bankak Online",
+                subTitle: "Choose the service you need from the options below to continue to the request steps.",
+                trustedBadge: "Trusted online banking service",
+                title: "Message from BOK",
+                message: "Our journey with you continues, and the best is always yet to come. Update your information and continue your journey with us.",
+                cancel: "Cancel",
+                proceed: "Proceed",
+                close: "Close message"
+            }
+        };
+
+        let currentLang = localStorage.getItem('language') === 'en' ? 'en' : 'ar';
+
+        const backdrop = document.getElementById('confirmDialogBackdrop');
+        const dialogSection = document.getElementById('confirmDialogSection');
+
+        function openDialog() {
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDialog() {
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function renderPage() {
+            const isAr = currentLang === 'ar';
+            const copy = DIALOG_COPY[currentLang];
+            const list = SERVICES[currentLang];
+            const fontClass = isAr ? 'font-arabic' : 'font-[Roboto]';
+
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+            const langBtn = document.getElementById('langToggleBtn');
+            langBtn.textContent = isAr ? 'EN' : 'AR';
+            langBtn.setAttribute('aria-label', isAr ? 'Switch to English' : 'التبديل إلى العربية');
+
+            document.getElementById('eyebrowText').textContent = copy.eyebrow;
+            const mainTitleEl = document.getElementById('mainTitle');
+            mainTitleEl.textContent = copy.mainTitle;
+            mainTitleEl.className = `page-main-title ${fontClass}`;
+
+            const subTitleEl = document.getElementById('subTitle');
+            subTitleEl.textContent = copy.subTitle;
+            subTitleEl.className = `page-sub-title ${fontClass}`;
+
+            document.getElementById('trustedBadge').textContent = copy.trustedBadge;
+
+            // Dialog update
+            dialogSection.dir = isAr ? 'rtl' : 'ltr';
+            dialogSection.className = `w-full max-w-xl overflow-hidden rounded-[28px] bg-white shadow-[0_24px_80px_rgba(0,0,0,0.35)] ${fontClass}`;
+            document.getElementById('service-dialog-title').textContent = copy.title;
+            document.getElementById('service-dialog-description').textContent = copy.message;
+            document.getElementById('cancelDialogBtn').textContent = copy.cancel;
+            document.getElementById('proceedDialogBtn').textContent = copy.proceed;
+            document.getElementById('closeDialogBtn').setAttribute('aria-label', copy.close);
+
+            // Services Grid
+            const grid = document.getElementById('servicesGrid');
+            grid.dir = isAr ? 'rtl' : 'ltr';
+            grid.className = 'services-grid-container';
+            grid.innerHTML = '';
+
+            const cardClass = "service-card-item";
+
+            list.forEach(item => {
+                const innerHTML = `
+                    <div class="service-card-icon">
+                        ${item.icon}
+                    </div>
+                    <div class="service-card-text">
+                        <h3 class="service-card-title ${fontClass}">${item.name}</h3>
+                        <p class="service-card-desc ${fontClass}">${item.desc}</p>
+                    </div>
+                `;
+
+                if (item.requiresConfirmation) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = cardClass;
+                    btn.setAttribute('aria-haspopup', 'dialog');
+                    btn.innerHTML = innerHTML;
+                    btn.addEventListener('click', openDialog);
+                    grid.appendChild(btn);
+                } else {
+                    const link = document.createElement('a');
+                    link.href = `/form?service=${encodeURIComponent(item.name)}`;
+                    link.className = cardClass;
+                    link.innerHTML = innerHTML;
+                    grid.appendChild(link);
+                }
+            });
+        }
+
+        document.getElementById('langToggleBtn').addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('language', currentLang);
+            renderPage();
+        });
+
+        document.getElementById('closeDialogBtn').addEventListener('click', closeDialog);
+        document.getElementById('cancelDialogBtn').addEventListener('click', closeDialog);
+        backdrop.addEventListener('mousedown', (e) => {
+            if (e.target === backdrop) closeDialog();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDialog();
+        });
+
+        document.getElementById('proceedDialogBtn').addEventListener('click', () => {
+            const confirmService = SERVICES[currentLang].find(s => s.requiresConfirmation);
+            if (confirmService) {
+                window.location.href = `/form?service=${encodeURIComponent(confirmService.name)}`;
+            }
+        });
+
+        renderPage();
+    </script>
+</body>
+</html>
